@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #141211;
+  --bg-surface: #1B1817;
+  --bg-elevated: #221E1C;
+  --ink-primary: #EFECE8;
+  --ink-secondary: #A69D96;
+  --ink-muted: #706761;
+  --border-hairline: rgba(239, 236, 232, 0.1);
+  --accent-warm: #C4B0B0;
+  --accent-brass: #C8AD76;
+}
+
+html.light {
+  --bg-canvas: #E8E4E0;
+  --bg-surface: #DED8D4;
+  --bg-elevated: #F0ECE9;
+  --ink-primary: #1A1818;
+  --ink-secondary: #5C5252;
+  --ink-muted: #857878;
+  --border-hairline: #D5CDCA;
+  --accent-warm: #6B5C5C;
+  --accent-brass: #8C7240;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: clip;
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
+
+/* Warm ambient dark-brown lighting + subtle dot grid matching reference */
+.ambient-wall {
+  background-image:
+    radial-gradient(circle at 22% 35%, rgba(112, 72, 48, 0.16), transparent 52%),
+    radial-gradient(circle at 78% 70%, rgba(78, 56, 44, 0.12), transparent 50%),
+    radial-gradient(rgba(239, 236, 232, 0.055) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+html.light .ambient-wall {
+  background-image:
+    radial-gradient(circle at 22% 35%, rgba(160, 130, 110, 0.12), transparent 52%),
+    radial-gradient(rgba(26, 24, 24, 0.05) 1px, transparent 0);
+  background-size: 100% 100%, 26px 26px;
+}
+
+/* Fluted vertical ribs for 3D doors */
+.door-fluting {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    rgba(0, 0, 0, 0.22) 2px,
+    rgba(0, 0, 0, 0.22) 6px
+  );
+}
+
+/* 3D perspective utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(239, 236, 232, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 236, 232, 0.3);
+}
